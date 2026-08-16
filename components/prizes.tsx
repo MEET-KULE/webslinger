@@ -52,7 +52,7 @@ export function Prizes() {
             Claim the <span className="text-primary text-glow-red">skyline.</span>
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
-            Over ₹1,20,000 in prizes, plus incubation and hardware for the teams that build boldest.
+            ₹1,20,000 in prizes, plus incubation and hardware for the teams that build boldest.
           </p>
         </Reveal>
 
