@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Spider palette */
+  --color-spider-red: var(--spider-red);
+  --color-spider-blue: var(--spider-blue);
+  --color-night: var(--night);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-oswald), 'Arial Narrow', sans-serif;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+
+  --background: oklch(0.16 0.028 264);
+  --foreground: oklch(0.97 0.005 260);
+
+  --card: oklch(0.2 0.03 264);
+  --card-foreground: oklch(0.97 0.005 260);
+
+  --popover: oklch(0.18 0.03 264);
+  --popover-foreground: oklch(0.97 0.005 260);
+
+  --primary: oklch(0.58 0.235 25);
+  --primary-foreground: oklch(0.98 0.01 60);
+
+  --secondary: oklch(0.26 0.035 264);
+  --secondary-foreground: oklch(0.97 0.005 260);
+
+  --muted: oklch(0.24 0.03 264);
+  --muted-foreground: oklch(0.68 0.02 262);
+
+  --accent: oklch(0.62 0.17 250);
+  --accent-foreground: oklch(0.98 0.01 260);
+
+  --destructive: oklch(0.58 0.235 25);
+
+  --border: oklch(0.4 0.03 264 / 30%);
+  --input: oklch(0.4 0.03 264 / 40%);
+  --ring: oklch(0.58 0.235 25);
+
+  --spider-red: oklch(0.58 0.235 25);
+  --spider-blue: oklch(0.62 0.17 250);
+  --night: oklch(0.12 0.025 264);
+
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply bg-background;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  ::selection {
+    background: var(--spider-red);
+    color: var(--primary-foreground);
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+  }
+
+  /* Radial atmospheric glow helper */
+  .glow-red {
+    box-shadow: 0 0 40px -8px oklch(0.58 0.235 25 / 0.55);
+  }
+  .text-glow-red {
+    text-shadow: 0 0 24px oklch(0.58 0.235 25 / 0.45);
+  }
+  .text-glow-blue {
+    text-shadow: 0 0 20px oklch(0.62 0.17 250 / 0.5);
+  }
+
+  /* Spider-sense pulse ring */
+  @keyframes spider-pulse {
+    0% {
+      box-shadow: 0 0 0 0 oklch(0.58 0.235 25 / 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 12px oklch(0.58 0.235 25 / 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 oklch(0.58 0.235 25 / 0);
+    }
+  }
+  .spider-pulse {
+    animation: spider-pulse 2.4s ease-out infinite;
+  }
+
+  /* Slow drifting particles */
+  @keyframes drift {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.8;
+    }
+    100% {
+      transform: translateY(-120px) translateX(20px);
+      opacity: 0;
+    }
+  }
+
+  .web-grad-border {
+    background:
+      linear-gradient(var(--card), var(--card)) padding-box,
+      linear-gradient(135deg, oklch(0.58 0.235 25 / 0.6), transparent 45%, oklch(0.62 0.17 250 / 0.35)) border-box;
+    border: 1px solid transparent;
+  }
+}
